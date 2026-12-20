@@ -1,14 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ChevronLeft, ChevronRight, Heart, ImagePlus, Trash2, X, ZoomIn } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Heart, X, ZoomIn } from 'lucide-react';
 import { FEATURED_MEMORIES, SAKURA_ART_FRAMES } from '../data/messages';
-import { audioEngine } from '../utils/audioEngine';
-
-interface CustomMemory {
-  slot: number;
-  src: string;
-  caption: string;
-}
 
 interface LightboxItem {
   id: string;
@@ -19,34 +12,10 @@ interface LightboxItem {
   isCameo?: boolean;
 }
 
-const STORAGE_KEY = 'jaspreet_birthday_custom_memories_v1';
-const MEMORY_SLOTS = [0, 1, 2, 3];
-
 export function MemoryGallery() {
-  const [customMemories, setCustomMemories] = useState<CustomMemory[]>(() => {
-    try {
-      const raw = window.localStorage.getItem(STORAGE_KEY);
-      if (!raw) return [];
-      const parsed = JSON.parse(raw) as CustomMemory[];
-      return Array.isArray(parsed) ? parsed : [];
-    } catch {
-      return [];
-    }
-  });
-
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
-  const [uploadError, setUploadError] = useState<string | null>(null);
-  const fileInputs = useRef<Record<number, HTMLInputElement | null>>({});
 
-  useEffect(() => {
-    try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(customMemories));
-    } catch {
-      setUploadError('Storage is full — please use smaller images if you want them saved.');
-    }
-  }, [customMemories]);
-
-  // Combine featured real photos + custom uploads + sakura art frames for unified lightbox navigation
+  // Unified lightbox list: Jaspreet's featured photos + companion sakura art series
   const allItems: LightboxItem[] = [
     ...FEATURED_MEMORIES.map((m) => ({
       id: m.id,
@@ -56,15 +25,6 @@ export function MemoryGallery() {
       note: m.note,
       isCameo: m.isCameo,
     })),
-    ...customMemories
-      .sort((a, b) => a.slot - b.slot)
-      .map((m) => ({
-        id: `custom-${m.slot}`,
-        src: m.src,
-        title: m.caption || `Added Memory 0${m.slot + 1}`,
-        subtitle: 'Added on this device',
-        note: 'A moment added directly to Jaspreet’s keepsake gallery.',
-      })),
     ...SAKURA_ART_FRAMES.map((f) => ({
       id: f.id,
       src: f.src,
@@ -84,35 +44,6 @@ export function MemoryGallery() {
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [lightboxIdx, allItems.length]);
-
-  const handleFileChange = (slot: number, file: File | undefined) => {
-    if (!file) return;
-    setUploadError(null);
-    if (!file.type.startsWith('image/')) {
-      setUploadError('Please choose an image file (JPG, PNG, or WebP).');
-      return;
-    }
-    if (file.size > 2.5 * 1024 * 1024) {
-      setUploadError('Please choose a photo under 2.5 MB so it saves smoothly in your browser.');
-      return;
-    }
-    const reader = new FileReader();
-    reader.onload = () => {
-      const result = typeof reader.result === 'string' ? reader.result : '';
-      if (!result) return;
-      audioEngine.playStarReveal();
-      setCustomMemories((prev) => {
-        const filtered = prev.filter((m) => m.slot !== slot);
-        return [...filtered, { slot, src: result, caption: file.name.replace(/\.[^.]+$/, '') }];
-      });
-    };
-    reader.readAsDataURL(file);
-  };
-
-  const removeCustom = (slot: number) => {
-    setCustomMemories((prev) => prev.filter((m) => m.slot !== slot));
-    setLightboxIdx(null);
-  };
 
   const openLightboxById = (id: string) => {
     const idx = allItems.findIndex((i) => i.id === id);
@@ -268,104 +199,6 @@ export function MemoryGallery() {
             </div>
           </motion.button>
         ))}
-      </div>
-
-      {/* Add More Personal Photos (Local Browser Storage) */}
-      <div className="mx-auto mt-16 w-full max-w-5xl">
-        <div className="mb-5 flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-end">
-          <div>
-            <p className="font-mono text-[10px] tracking-[0.24em] uppercase text-[#f6d08a]">
-              Add More Anytime · Saved Locally
-            </p>
-            <h3 className="mt-1 font-display text-xl text-[#fff7f2] sm:text-2xl">
-              Extra Memory Slots
-            </h3>
-          </div>
-          {customMemories.length > 0 && (
-            <button
-              type="button"
-              onClick={() => setCustomMemories([])}
-              className="btn-subtle inline-flex cursor-pointer items-center gap-1.5 rounded-full px-4 py-2 font-mono text-[10px] tracking-[0.16em] uppercase text-[#f9d5e3]"
-            >
-              <Trash2 className="h-3 w-3" />
-              Clear Added Photos
-            </button>
-          )}
-        </div>
-
-        {uploadError && (
-          <p className="mb-4 rounded-xl border border-[#f6a6c1]/35 bg-[#f6a6c1]/10 px-4 py-2.5 text-xs text-[#f9d5e3]">
-            {uploadError}
-          </p>
-        )}
-
-        <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-          {MEMORY_SLOTS.map((slot) => {
-            const item = customMemories.find((m) => m.slot === slot);
-            return (
-              <div key={slot} className="glass-panel group relative overflow-hidden rounded-2xl p-2">
-                <input
-                  ref={(el) => {
-                    fileInputs.current[slot] = el;
-                  }}
-                  type="file"
-                  accept="image/*"
-                  className="hidden"
-                  onChange={(e) => handleFileChange(slot, e.target.files?.[0])}
-                />
-
-                {item ? (
-                  <div className="relative flex flex-col">
-                    <button
-                      type="button"
-                      onClick={() => openLightboxById(`custom-${slot}`)}
-                      className="relative aspect-[4/5] w-full cursor-pointer overflow-hidden rounded-xl"
-                      aria-label={`View uploaded photo ${item.caption}`}
-                    >
-                      <img
-                        src={item.src}
-                        alt={item.caption}
-                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                      />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => removeCustom(slot)}
-                      aria-label="Remove uploaded photo"
-                      className="absolute top-2 right-2 flex h-7 w-7 cursor-pointer items-center justify-center rounded-full bg-black/60 text-[#fff7f2]/85 backdrop-blur-sm transition hover:bg-[#be4f7e]"
-                    >
-                      <X className="h-3.5 w-3.5" />
-                    </button>
-                    <input
-                      type="text"
-                      value={item.caption}
-                      maxLength={40}
-                      onChange={(e) =>
-                        setCustomMemories((prev) =>
-                          prev.map((m) => (m.slot === slot ? { ...m, caption: e.target.value } : m)),
-                        )
-                      }
-                      aria-label={`Caption for extra slot ${slot + 1}`}
-                      placeholder="Add caption..."
-                      className="mt-2 w-full rounded-lg border border-white/10 bg-white/5 px-2.5 py-1.5 text-center font-serif text-sm text-[#fff7f2] placeholder:text-white/35 focus:border-[#f6d08a]/50 focus:outline-none"
-                    />
-                  </div>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => fileInputs.current[slot]?.click()}
-                    className="flex aspect-[4/3] w-full cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-[#ffe0a3]/30 bg-[#2a1d1f]/50 px-3 text-center transition hover:border-[#ffe0a3]/68 hover:bg-[#3a2829]/62"
-                  >
-                    <ImagePlus className="h-4 w-4 text-[#f6a6c1]" />
-                    <span className="font-mono text-[10px] tracking-[0.16em] uppercase text-[#f4eae2]/70">
-                      Add photo
-                    </span>
-                  </button>
-                )}
-              </div>
-            );
-          })}
-        </div>
       </div>
 
       {/* Lightbox Modal */}
