@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ChevronLeft, ChevronRight, ImagePlus, Trash2, X, ZoomIn } from 'lucide-react';
-import { SAKURA_ART_FRAMES } from '../data/messages';
+import { ChevronLeft, ChevronRight, Heart, ImagePlus, Trash2, X, ZoomIn } from 'lucide-react';
+import { FEATURED_MEMORIES, SAKURA_ART_FRAMES } from '../data/messages';
 import { audioEngine } from '../utils/audioEngine';
 
 interface CustomMemory {
@@ -16,6 +16,7 @@ interface LightboxItem {
   title: string;
   subtitle: string;
   note: string;
+  isCameo?: boolean;
 }
 
 const STORAGE_KEY = 'jaspreet_birthday_custom_memories_v1';
@@ -45,8 +46,25 @@ export function MemoryGallery() {
     }
   }, [customMemories]);
 
-  // Combine art frames + uploaded memories for unified lightbox navigation
+  // Combine featured real photos + custom uploads + sakura art frames for unified lightbox navigation
   const allItems: LightboxItem[] = [
+    ...FEATURED_MEMORIES.map((m) => ({
+      id: m.id,
+      src: m.src,
+      title: m.title,
+      subtitle: m.subtitle,
+      note: m.note,
+      isCameo: m.isCameo,
+    })),
+    ...customMemories
+      .sort((a, b) => a.slot - b.slot)
+      .map((m) => ({
+        id: `custom-${m.slot}`,
+        src: m.src,
+        title: m.caption || `Added Memory 0${m.slot + 1}`,
+        subtitle: 'Added on this device',
+        note: 'A moment added directly to Jaspreet’s keepsake gallery.',
+      })),
     ...SAKURA_ART_FRAMES.map((f) => ({
       id: f.id,
       src: f.src,
@@ -54,15 +72,6 @@ export function MemoryGallery() {
       subtitle: f.subtitle,
       note: f.note,
     })),
-    ...customMemories
-      .sort((a, b) => a.slot - b.slot)
-      .map((m) => ({
-        id: `custom-${m.slot}`,
-        src: m.src,
-        title: m.caption || `Personal Memory 0${m.slot + 1}`,
-        subtitle: 'Added on this device',
-        note: 'A real moment added directly to Jaspreet’s keepsake gallery.',
-      })),
   ];
 
   useEffect(() => {
@@ -117,6 +126,11 @@ export function MemoryGallery() {
       id="gallery"
       className="relative flex w-full flex-col items-center justify-center px-5 py-24 sm:px-8"
     >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1/4 left-1/2 -z-10 h-[560px] w-[720px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(246,166,193,0.12)_0%,rgba(159,122,234,0.06)_48%,transparent_75%)]"
+      />
+
       <motion.div
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -125,52 +139,130 @@ export function MemoryGallery() {
         className="mb-14 text-center"
       >
         <p className="mb-3 font-mono text-[11px] tracking-[0.28em] uppercase text-[#c4b5fd]">
-          Chapter IV · Keepsake Gallery
+          Chapter IV · Memory Gallery
         </p>
         <h2 className="font-display text-3xl font-normal text-[#fff7f2] sm:text-5xl">
-          Sakura &amp; <span className="text-champagne italic">Memory Frames</span>
+          Moments of <span className="text-rose-gold italic">Jaspreet</span>
         </h2>
         <p className="mx-auto mt-3 max-w-xl text-sm font-light text-[#f4eae2]/74 sm:text-base">
-          Four original sakura botanical studies curated for Jaspreet’s birthday — plus open keepsake frames below where you can add your own real photographs directly from your device.
+          A keepsake collection framed in starlight and soft gold. Tap any portrait to view it closer in the lightbox.
         </p>
       </motion.div>
 
-      {/* Sakura Botanical Studies Grid */}
-      <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-6 sm:grid-cols-2">
+      {/* Featured Personal Photos Grid */}
+      <div className="mx-auto grid w-full max-w-5xl grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-4">
+        {FEATURED_MEMORIES.map((mem, idx) => (
+          <motion.button
+            key={mem.id}
+            type="button"
+            onClick={() => openLightboxById(mem.id)}
+            initial={{ opacity: 0, y: 30, rotate: 0 }}
+            whileInView={{ opacity: 1, y: 0, rotate: mem.tilt }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.75, delay: idx * 0.09, ease: [0.22, 1, 0.36, 1] }}
+            whileHover={{ y: -10, rotate: 0, scale: 1.03 }}
+            className="glass-panel-gold group relative flex cursor-pointer flex-col rounded-[1.6rem] p-3 pb-5 text-center transition-shadow hover:shadow-[0_28px_64px_-16px_rgba(0,0,0,0.85),0_0_40px_-8px_rgba(246,166,193,0.4)]"
+          >
+            {/* Gold pin dot at top */}
+            <span
+              aria-hidden="true"
+              className="mx-auto mb-2.5 h-2 w-2 rounded-full bg-gradient-to-br from-[#fff3cf] to-[#c98b3e] shadow-[0_0_10px_rgba(246,208,138,0.8)]"
+            />
+
+            {mem.isCameo ? (
+              <div className="relative flex aspect-[4/5] w-full items-center justify-center overflow-hidden rounded-2xl bg-[radial-gradient(circle_at_50%_45%,rgba(246,166,193,0.18)_0%,rgba(24,12,38,0.92)_78%)] p-3">
+                <div className="relative aspect-square w-full max-w-[205px] overflow-hidden rounded-full border-2 border-[#f6d08a]/55 shadow-[0_0_32px_rgba(246,166,193,0.35),inset_0_0_18px_rgba(0,0,0,0.35)]">
+                  <img
+                    src={mem.src}
+                    alt={mem.title}
+                    loading="lazy"
+                    style={{ objectPosition: mem.objectPosition }}
+                    className="h-full w-full scale-[1.09] object-cover transition-transform duration-700 ease-out group-hover:scale-[1.15]"
+                  />
+                </div>
+                <span className="absolute right-2.5 bottom-2.5 flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-[#12091d]/70 text-[#fff7f2] opacity-0 backdrop-blur-md transition duration-300 group-hover:opacity-100">
+                  <ZoomIn className="h-3.5 w-3.5" />
+                </span>
+              </div>
+            ) : (
+              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-[#f9d5e3]/15 bg-[#190c29]">
+                <img
+                  src={mem.src}
+                  alt={mem.title}
+                  loading="lazy"
+                  style={{ objectPosition: mem.objectPosition }}
+                  className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#12091d]/55 via-transparent to-transparent" />
+                <span className="absolute right-2.5 bottom-2.5 flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-[#12091d]/70 text-[#fff7f2] opacity-0 backdrop-blur-md transition duration-300 group-hover:opacity-100">
+                  <ZoomIn className="h-3.5 w-3.5" />
+                </span>
+              </div>
+            )}
+
+            <div className="mt-4 px-1">
+              <p className="font-mono text-[9.5px] tracking-[0.22em] uppercase text-[#f6d08a]/85">
+                {mem.subtitle}
+              </p>
+              <h3 className="mt-1 font-script text-[1.85rem] leading-tight text-[#fff7f2]">
+                {mem.title}
+              </h3>
+              <p className="mt-1 font-serif text-sm leading-snug text-[#f4eae2]/76">
+                {mem.note}
+              </p>
+            </div>
+          </motion.button>
+        ))}
+      </div>
+
+      {/* Subtle Heart Divider */}
+      <div className="my-16 flex w-full max-w-md items-center gap-4" aria-hidden="true">
+        <span className="h-[1px] flex-1 bg-gradient-to-r from-transparent to-[#f6d08a]/40" />
+        <Heart className="h-4 w-4 text-[#f6a6c1]" />
+        <span className="h-[1px] flex-1 bg-gradient-to-l from-transparent to-[#f6d08a]/40" />
+      </div>
+
+      {/* Companion Sakura Botanical Studies Grid */}
+      <div className="mb-8 text-center">
+        <p className="font-mono text-[10px] tracking-[0.24em] uppercase text-[#f6a6c1]">
+          Companion Art Series
+        </p>
+        <h3 className="mt-1 font-display text-2xl text-[#fff7f2] sm:text-3xl">
+          Sakura <span className="text-champagne italic">Blooms</span>
+        </h3>
+      </div>
+
+      <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {SAKURA_ART_FRAMES.map((frame, idx) => (
           <motion.button
             key={frame.id}
             type="button"
             onClick={() => openLightboxById(frame.id)}
-            initial={{ opacity: 0, y: 28 }}
+            initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.7, delay: idx * 0.08 }}
+            transition={{ duration: 0.65, delay: idx * 0.07 }}
             whileHover={{ y: -5 }}
-            className="glass-panel group relative flex cursor-pointer flex-col overflow-hidden rounded-3xl p-3 text-left transition-colors hover:border-[#f6d08a]/45"
+            className="glass-panel group relative flex cursor-pointer flex-col overflow-hidden rounded-2xl p-2.5 text-left transition-colors hover:border-[#f6d08a]/45"
           >
-            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-[#190c29]">
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-[#190c29]">
               <img
                 src={frame.src}
                 alt={frame.title}
                 loading="lazy"
                 className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
               />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#12091d]/75 via-transparent to-transparent opacity-80 transition-opacity group-hover:opacity-60" />
-              <span className="absolute top-3 left-3 rounded-full border border-white/15 bg-[#12091d]/65 px-3 py-1 font-mono text-[10px] tracking-[0.18em] uppercase text-[#f6d08a] backdrop-blur-md">
-                {frame.stage}
-              </span>
-              <span className="absolute right-3 bottom-3 flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-[#12091d]/60 text-[#fff7f2] opacity-0 backdrop-blur-md transition duration-300 group-hover:opacity-100">
-                <ZoomIn className="h-4 w-4" />
+              <span className="absolute right-2.5 bottom-2.5 flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-[#12091d]/65 text-[#fff7f2] opacity-0 backdrop-blur-md transition duration-300 group-hover:opacity-100">
+                <ZoomIn className="h-3.5 w-3.5" />
               </span>
             </div>
 
-            <div className="px-3 pt-4 pb-3">
-              <p className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#f6a6c1]">
-                {frame.subtitle}
+            <div className="px-2 pt-3 pb-2">
+              <p className="font-mono text-[9.5px] tracking-[0.2em] uppercase text-[#f6a6c1]">
+                {frame.stage}
               </p>
-              <h3 className="mt-1 font-display text-2xl text-[#fff7f2]">{frame.title}</h3>
-              <p className="mt-2 font-serif text-base leading-relaxed text-[#f4eae2]/78">
+              <h4 className="mt-0.5 font-display text-lg text-[#fff7f2]">{frame.title}</h4>
+              <p className="mt-1 font-serif text-sm leading-relaxed text-[#f4eae2]/72">
                 {frame.note}
               </p>
             </div>
@@ -178,19 +270,16 @@ export function MemoryGallery() {
         ))}
       </div>
 
-      {/* Add Your Own Personal Memory Frames (Zero fake personal photos) */}
-      <div className="mx-auto mt-16 w-full max-w-6xl">
-        <div className="mb-6 flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-end">
+      {/* Add More Personal Photos (Local Browser Storage) */}
+      <div className="mx-auto mt-16 w-full max-w-5xl">
+        <div className="mb-5 flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-end">
           <div>
             <p className="font-mono text-[10px] tracking-[0.24em] uppercase text-[#f6d08a]">
-              Personal Space · Saved Locally
+              Add More Anytime · Saved Locally
             </p>
-            <h3 className="mt-1 font-display text-2xl text-[#fff7f2] sm:text-3xl">
-              Your Own Photo Frames
+            <h3 className="mt-1 font-display text-xl text-[#fff7f2] sm:text-2xl">
+              Extra Memory Slots
             </h3>
-            <p className="mt-1 text-xs font-light text-[#f4eae2]/68 sm:text-sm">
-              Optional: click any frame below to place your own real photos with Jaspreet. They stay privately in this browser.
-            </p>
           </div>
           {customMemories.length > 0 && (
             <button
@@ -214,7 +303,7 @@ export function MemoryGallery() {
           {MEMORY_SLOTS.map((slot) => {
             const item = customMemories.find((m) => m.slot === slot);
             return (
-              <div key={slot} className="glass-panel group relative overflow-hidden rounded-2xl p-2.5">
+              <div key={slot} className="glass-panel group relative overflow-hidden rounded-2xl p-2">
                 <input
                   ref={(el) => {
                     fileInputs.current[slot] = el;
@@ -256,25 +345,20 @@ export function MemoryGallery() {
                           prev.map((m) => (m.slot === slot ? { ...m, caption: e.target.value } : m)),
                         )
                       }
-                      aria-label={`Caption for photo frame ${slot + 1}`}
+                      aria-label={`Caption for extra slot ${slot + 1}`}
                       placeholder="Add caption..."
-                      className="mt-2.5 w-full rounded-lg border border-white/10 bg-white/5 px-2.5 py-1.5 text-center font-serif text-sm text-[#fff7f2] placeholder:text-white/35 focus:border-[#f6d08a]/50 focus:outline-none"
+                      className="mt-2 w-full rounded-lg border border-white/10 bg-white/5 px-2.5 py-1.5 text-center font-serif text-sm text-[#fff7f2] placeholder:text-white/35 focus:border-[#f6d08a]/50 focus:outline-none"
                     />
                   </div>
                 ) : (
                   <button
                     type="button"
                     onClick={() => fileInputs.current[slot]?.click()}
-                    className="flex aspect-[4/5] w-full cursor-pointer flex-col items-center justify-center gap-2.5 rounded-xl border border-dashed border-[#f6d08a]/25 bg-[#1c0e2e]/50 px-3 text-center transition hover:border-[#f6d08a]/60 hover:bg-[#2a1641]/60"
+                    className="flex aspect-[4/3] w-full cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-[#f6d08a]/25 bg-[#1c0e2e]/45 px-3 text-center transition hover:border-[#f6d08a]/60 hover:bg-[#2a1641]/60"
                   >
-                    <span className="flex h-11 w-11 items-center justify-center rounded-full border border-[#f6a6c1]/30 bg-[#f6a6c1]/10 text-[#f9d5e3] transition group-hover:scale-110">
-                      <ImagePlus className="h-5 w-5" />
-                    </span>
-                    <span className="font-mono text-[10px] tracking-[0.18em] uppercase text-[#f6d08a]/85">
-                      Frame 0{slot + 1}
-                    </span>
-                    <span className="font-serif text-sm italic text-[#f4eae2]/65">
-                      Add a real photo
+                    <ImagePlus className="h-4 w-4 text-[#f6a6c1]" />
+                    <span className="font-mono text-[10px] tracking-[0.16em] uppercase text-[#f4eae2]/70">
+                      Add photo
                     </span>
                   </button>
                 )}
@@ -296,7 +380,7 @@ export function MemoryGallery() {
             role="dialog"
             aria-modal="true"
             aria-label={activeItem.title}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-[#090410]/90 p-4 backdrop-blur-xl sm:p-8"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-[#090410]/92 p-4 backdrop-blur-xl sm:p-8"
           >
             <motion.div
               initial={{ opacity: 0, scale: 0.94, y: 16 }}
@@ -315,12 +399,22 @@ export function MemoryGallery() {
                 <X className="h-5 w-5" />
               </button>
 
-              <div className="relative flex min-h-[260px] flex-1 items-center justify-center overflow-hidden bg-black/40">
-                <img
-                  src={activeItem.src}
-                  alt={activeItem.title}
-                  className="max-h-[62vh] w-full object-contain"
-                />
+              <div className="relative flex min-h-[280px] flex-1 items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_50%_50%,#211036_0%,#0c0614_100%)] p-6">
+                {activeItem.isCameo ? (
+                  <div className="h-[min(56vw,340px)] w-[min(56vw,340px)] overflow-hidden rounded-full border-2 border-[#f6d08a]/60 shadow-[0_0_50px_rgba(246,166,193,0.35)]">
+                    <img
+                      src={activeItem.src}
+                      alt={activeItem.title}
+                      className="h-full w-full scale-[1.09] object-cover object-[50%_56%]"
+                    />
+                  </div>
+                ) : (
+                  <img
+                    src={activeItem.src}
+                    alt={activeItem.title}
+                    className="max-h-[60vh] w-auto rounded-xl object-contain shadow-2xl"
+                  />
+                )}
 
                 {allItems.length > 1 && (
                   <>

@@ -17,6 +17,57 @@ export interface GalleryFrame {
   stage: string;
 }
 
+export interface MemoryPhoto {
+  id: string;
+  src: string;
+  title: string;
+  subtitle: string;
+  note: string;
+  objectPosition: string;
+  isCameo?: boolean;
+  tilt: number;
+}
+
+export const FEATURED_MEMORIES: MemoryPhoto[] = [
+  {
+    id: 'mem-1',
+    src: '/images/memories/jaspreet-01.jpg',
+    title: 'Quiet Grace',
+    subtitle: 'Frame 01 · Keepsake',
+    note: 'A calm, warm smile that lights up the quietest moments.',
+    objectPosition: '50% 22%',
+    tilt: -2.2,
+  },
+  {
+    id: 'mem-2',
+    src: '/images/memories/jaspreet-02.jpg',
+    title: 'Radiant Joy',
+    subtitle: 'Frame 02 · Keepsake',
+    note: 'Effortless brightness and laughter worth keeping close.',
+    objectPosition: '50% 20%',
+    tilt: 1.6,
+  },
+  {
+    id: 'mem-3',
+    src: '/images/memories/jaspreet-03.jpg',
+    title: 'Rose & Charm',
+    subtitle: 'Frame 03 · Keepsake',
+    note: 'Soft colors, red blooms, and timeless poise.',
+    objectPosition: '50% 56%',
+    isCameo: true,
+    tilt: -1.4,
+  },
+  {
+    id: 'mem-4',
+    src: '/images/memories/jaspreet-04.jpg',
+    title: 'Cherished Moment',
+    subtitle: 'Frame 04 · Keepsake',
+    note: 'A favorite snapshot saved for your special day.',
+    objectPosition: '50% 18%',
+    tilt: 2.1,
+  },
+];
+
 export const SEALED_LETTER = {
   salutation: 'Dearest Jaspreet,',
   dateLabel: 'A Birthday Keepsake',

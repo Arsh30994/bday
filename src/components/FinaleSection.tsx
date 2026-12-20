@@ -33,8 +33,15 @@ export function FinaleSection({ onReplayCelebration, onReopenWelcome }: FinaleSe
         transition={{ duration: 0.85 }}
         className="glass-panel-gold relative w-full max-w-2xl rounded-[2.2rem] px-7 py-12 sm:px-12 sm:py-14"
       >
-        <div className="mb-6 flex justify-center">
-          <WaxSeal size={70} className="drop-shadow-[0_12px_24px_rgba(0,0,0,0.5)]" />
+        <div className="mb-6 flex items-center justify-center gap-4">
+          <div className="relative h-24 w-24 overflow-hidden rounded-full border-2 border-[#f6d08a]/60 shadow-[0_0_32px_rgba(246,166,193,0.42)]">
+            <img
+              src="/images/memories/jaspreet-01.jpg"
+              alt="Jaspreet"
+              className="h-full w-full object-cover object-[50%_22%]"
+            />
+          </div>
+          <WaxSeal size={56} className="drop-shadow-[0_12px_24px_rgba(0,0,0,0.5)]" />
         </div>
 
         <p className="font-mono text-[11px] tracking-[0.28em] uppercase text-[#f6d08a]/85">
