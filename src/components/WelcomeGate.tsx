@@ -38,31 +38,31 @@ export function WelcomeGate({ onEnter }: WelcomeGateProps) {
       initial={{ opacity: 1 }}
       exit={{ opacity: 0, scale: 1.04, filter: 'blur(10px)' }}
       transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-      className="fixed inset-0 z-50 flex min-h-[100dvh] w-full flex-col items-center justify-center overflow-hidden bg-[#10071a] px-6 text-center"
+      className="fixed inset-0 z-50 flex min-h-[100dvh] w-full flex-col items-center justify-center overflow-hidden bg-[#1a1316] px-6 text-center"
       role="dialog"
       aria-modal="true"
       aria-label="Welcome screen for Jaspreet's birthday experience"
     >
-      {/* Dreamy background image softly veiled */}
+      {/* Enchanted fairytale garden background softly veiled */}
       <img
-        src="/images/sakura-hero.jpg"
+        src="/images/garden-backdrop.jpg"
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 h-full w-full scale-105 object-cover opacity-40"
+        className="pointer-events-none absolute inset-0 h-full w-full scale-105 object-cover opacity-90"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(196,181,253,0.12)_0%,rgba(28,12,46,0.72)_52%,rgba(12,6,20,0.94)_100%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_42%,rgba(255,214,158,0.18)_0%,rgba(40,26,28,0.58)_54%,rgba(18,12,15,0.82)_100%)]"
       />
 
       {/* Luminous orbital rings */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute h-[340px] w-[340px] rounded-full border border-[#f6d08a]/15 sm:h-[460px] sm:w-[460px]"
+        className="pointer-events-none absolute h-[340px] w-[340px] rounded-full border border-[#ffe0a3]/22 sm:h-[460px] sm:w-[460px]"
       />
       <div
         aria-hidden="true"
-        className="halo-pulse pointer-events-none absolute h-[240px] w-[240px] rounded-full bg-[radial-gradient(circle,rgba(246,166,193,0.2)_0%,rgba(159,122,234,0.08)_48%,transparent_72%)] sm:h-[320px] sm:w-[320px]"
+        className="halo-pulse pointer-events-none absolute h-[240px] w-[240px] rounded-full bg-[radial-gradient(circle,rgba(255,204,148,0.24)_0%,rgba(204,184,242,0.1)_48%,transparent_72%)] sm:h-[320px] sm:w-[320px]"
       />
 
       <div className="relative z-10 flex max-w-2xl flex-col items-center">

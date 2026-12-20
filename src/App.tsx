@@ -92,10 +92,23 @@ export function App() {
 
   return (
     <div className="relative min-h-screen w-full overflow-x-clip">
-      {/* Subtle filmic grain */}
+      {/* Persistent Enchanted Fairytale Garden Backdrop */}
+      <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-20 overflow-hidden bg-[#1a1316]">
+        <img
+          src="/images/garden-backdrop.jpg"
+          alt=""
+          className="h-full w-full scale-[1.03] object-cover object-center opacity-90"
+        />
+        {/* Warm sunlit honey-gold atmospheric haze */}
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_85%_60%_at_50%_22%,rgba(255,214,158,0.16)_0%,rgba(54,35,34,0.22)_52%,rgba(20,14,16,0.62)_100%)]" />
+        {/* Soft blush & lavender garden depth tint */}
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_15%_82%,rgba(204,184,242,0.12)_0%,transparent_44%),radial-gradient(circle_at_85%_78%,rgba(255,185,168,0.12)_0%,transparent_44%)]" />
+      </div>
+
+      {/* Subtle warm painterly grain */}
       <div aria-hidden="true" className="grain-overlay fixed inset-0 z-0" />
 
-      {/* GPU-smooth falling petals, twinkling stars, floating hearts */}
+      {/* GPU-smooth falling peach-rose petals, warm fireflies, floating hearts */}
       <AmbientCanvas />
 
       {/* Triggerable fireworks canvas overlay */}

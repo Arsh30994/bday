@@ -28,7 +28,7 @@ export function FloatingChrome({ visible, activeChapter, onCelebrate }: Floating
       <motion.div
         aria-hidden="true"
         style={{ scaleX }}
-        className="fixed top-0 right-0 left-0 z-40 h-[2px] origin-left bg-gradient-to-r from-[#f6a6c1] via-[#f6d08a] to-[#c4b5fd]"
+        className="fixed top-0 right-0 left-0 z-40 h-[2px] origin-left bg-gradient-to-r from-[#ffb9a8] via-[#ffe0a3] to-[#ccb8f2]"
       />
 
       {/* Top floating glass bar */}

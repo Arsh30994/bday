@@ -7,10 +7,10 @@ interface HeroCelebrationProps {
 }
 
 const BALLOONS = [
-  { left: '7%', top: '24%', size: 54, delay: 0, duration: 7.4, color: 'rgba(246,166,193,0.28)', glow: 'rgba(246,166,193,0.35)' },
-  { left: '14%', top: '62%', size: 42, delay: 1.4, duration: 8.2, color: 'rgba(196,181,253,0.24)', glow: 'rgba(196,181,253,0.3)' },
-  { left: '84%', top: '22%', size: 58, delay: 0.7, duration: 7.8, color: 'rgba(246,208,138,0.22)', glow: 'rgba(246,208,138,0.28)' },
-  { left: '90%', top: '58%', size: 46, delay: 2.1, duration: 8.6, color: 'rgba(246,166,193,0.24)', glow: 'rgba(246,166,193,0.32)' },
+  { left: '7%', top: '24%', size: 54, delay: 0, duration: 7.4, color: 'rgba(255,185,168,0.3)', glow: 'rgba(255,185,168,0.36)' },
+  { left: '14%', top: '62%', size: 42, delay: 1.4, duration: 8.2, color: 'rgba(204,184,242,0.26)', glow: 'rgba(204,184,242,0.32)' },
+  { left: '84%', top: '22%', size: 58, delay: 0.7, duration: 7.8, color: 'rgba(255,224,163,0.26)', glow: 'rgba(242,190,107,0.32)' },
+  { left: '90%', top: '58%', size: 46, delay: 2.1, duration: 8.6, color: 'rgba(255,204,192,0.26)', glow: 'rgba(255,185,168,0.32)' },
 ];
 
 export function HeroCelebration({ onCelebrate }: HeroCelebrationProps) {
@@ -20,8 +20,7 @@ export function HeroCelebration({ onCelebrate }: HeroCelebrationProps) {
     offset: ['start start', 'end start'],
   });
 
-  const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '22%']);
-  const bgScale = useTransform(scrollYProgress, [0, 1], [1.02, 1.12]);
+  const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '14%']);
   const textY = useTransform(scrollYProgress, [0, 1], ['0%', '14%']);
   const textOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0.25]);
 
@@ -31,19 +30,15 @@ export function HeroCelebration({ onCelebrate }: HeroCelebrationProps) {
       ref={sectionRef}
       className="relative flex min-h-[100dvh] w-full items-center justify-center overflow-hidden px-5 pt-24 pb-20 sm:px-8"
     >
-      {/* Parallax sakura midnight sky */}
+      {/* Sunlit fairytale meadow mist overlay behind the hero heading */}
       <motion.div
-        style={{ y: bgY, scale: bgScale }}
+        style={{ y: bgY }}
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10"
       >
-        <img
-          src="/images/sakura-hero.jpg"
-          alt=""
-          className="h-full w-full object-cover object-center opacity-75"
-        />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_40%,rgba(28,12,48,0.28)_0%,rgba(18,9,29,0.72)_68%,rgba(14,7,23,0.96)_100%)]" />
-        <div className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#12091d] via-[#12091d]/75 to-transparent" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_62%_56%_at_50%_46%,rgba(255,212,148,0.16)_0%,rgba(44,29,30,0.22)_58%,transparent_100%)]" />
+        {/* Warm sunbeam rays filtering softly from upper right */}
+        <div className="absolute -top-24 right-[10%] h-[520px] w-[420px] rotate-18 bg-[radial-gradient(ellipse_at_50%_0%,rgba(255,232,178,0.22)_0%,transparent_72%)] blur-2xl" />
       </motion.div>
 
       {/* Floating translucent glass balloons */}

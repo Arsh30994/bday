@@ -128,7 +128,7 @@ export function MemoryGallery() {
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/4 left-1/2 -z-10 h-[560px] w-[720px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(246,166,193,0.12)_0%,rgba(159,122,234,0.06)_48%,transparent_75%)]"
+        className="pointer-events-none absolute top-1/4 left-1/2 -z-10 h-[560px] w-[720px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(255,214,158,0.14)_0%,rgba(255,185,168,0.08)_48%,transparent_75%)]"
       />
 
       <motion.div
@@ -170,7 +170,7 @@ export function MemoryGallery() {
             />
 
             {mem.isCameo ? (
-              <div className="relative flex aspect-[4/5] w-full items-center justify-center overflow-hidden rounded-2xl bg-[radial-gradient(circle_at_50%_45%,rgba(246,166,193,0.18)_0%,rgba(24,12,38,0.92)_78%)] p-3">
+              <div className="relative flex aspect-[4/5] w-full items-center justify-center overflow-hidden rounded-2xl bg-[radial-gradient(circle_at_50%_45%,rgba(255,214,168,0.2)_0%,rgba(30,20,22,0.88)_78%)] p-3">
                 <div className="relative aspect-square w-full max-w-[205px] overflow-hidden rounded-full border-2 border-[#f6d08a]/55 shadow-[0_0_32px_rgba(246,166,193,0.35),inset_0_0_18px_rgba(0,0,0,0.35)]">
                   <img
                     src={mem.src}
@@ -354,7 +354,7 @@ export function MemoryGallery() {
                   <button
                     type="button"
                     onClick={() => fileInputs.current[slot]?.click()}
-                    className="flex aspect-[4/3] w-full cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-[#f6d08a]/25 bg-[#1c0e2e]/45 px-3 text-center transition hover:border-[#f6d08a]/60 hover:bg-[#2a1641]/60"
+                    className="flex aspect-[4/3] w-full cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-[#ffe0a3]/30 bg-[#2a1d1f]/50 px-3 text-center transition hover:border-[#ffe0a3]/68 hover:bg-[#3a2829]/62"
                   >
                     <ImagePlus className="h-4 w-4 text-[#f6a6c1]" />
                     <span className="font-mono text-[10px] tracking-[0.16em] uppercase text-[#f4eae2]/70">
@@ -380,7 +380,7 @@ export function MemoryGallery() {
             role="dialog"
             aria-modal="true"
             aria-label={activeItem.title}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-[#090410]/92 p-4 backdrop-blur-xl sm:p-8"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-[#140d0f]/92 p-4 backdrop-blur-xl sm:p-8"
           >
             <motion.div
               initial={{ opacity: 0, scale: 0.94, y: 16 }}
@@ -399,7 +399,7 @@ export function MemoryGallery() {
                 <X className="h-5 w-5" />
               </button>
 
-              <div className="relative flex min-h-[280px] flex-1 items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_50%_50%,#211036_0%,#0c0614_100%)] p-6">
+              <div className="relative flex min-h-[280px] flex-1 items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_50%_50%,#342324_0%,#140d0f_100%)] p-6">
                 {activeItem.isCameo ? (
                   <div className="h-[min(56vw,340px)] w-[min(56vw,340px)] overflow-hidden rounded-full border-2 border-[#f6d08a]/60 shadow-[0_0_50px_rgba(246,166,193,0.35)]">
                     <img

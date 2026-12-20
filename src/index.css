@@ -7,70 +7,74 @@
   --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 
-  --color-midnight: #12091d;
-  --color-plum: #1d1030;
-  --color-velvet: #2a1742;
-  --color-sakura: #f6a6c1;
-  --color-blush: #f9d5e3;
-  --color-lavender: #c4b5fd;
-  --color-iris: #9f7aea;
-  --color-gold: #f6d08a;
-  --color-amber-gold: #d9a455;
-  --color-cream: #fff7f2;
-  --color-ivory: #f4eae2;
+  /* Enchanted Golden-Hour Fairytale Garden Palette */
+  --color-woodland: #1a1316;
+  --color-canopy: #261b1f;
+  --color-bark: #362626;
+  --color-moss: #7d9678;
+  --color-peach: #ffb9a8;
+  --color-blush: #ffd6cf;
+  --color-rose: #f4a4ba;
+  --color-lavender: #ccb8f2;
+  --color-iris: #a285d6;
+  --color-gold: #ffe0a3;
+  --color-honey: #f2be6b;
+  --color-amber-gold: #cf9240;
+  --color-cream: #fff9f0;
+  --color-ivory: #f6ede0;
 }
 
 :root {
   color-scheme: dark;
-  --surface-glass: rgba(31, 17, 48, 0.56);
-  --surface-glass-strong: rgba(24, 12, 39, 0.78);
-  --border-rose: rgba(249, 213, 227, 0.16);
-  --border-gold: rgba(246, 208, 138, 0.28);
-  --shadow-glow: 0 20px 60px -15px rgba(10, 4, 20, 0.75), 0 0 40px -12px rgba(246, 166, 193, 0.22);
+  --surface-glass: rgba(29, 20, 23, 0.6);
+  --surface-glass-strong: rgba(24, 16, 19, 0.8);
+  --border-rose: rgba(255, 218, 204, 0.22);
+  --border-gold: rgba(255, 224, 163, 0.34);
+  --shadow-glow: 0 22px 62px -18px rgba(12, 7, 8, 0.78), 0 0 42px -14px rgba(242, 190, 107, 0.22);
 }
 
 html {
   scroll-behavior: smooth;
   overflow-x: hidden;
-  background-color: #12091d;
+  background-color: #1a1316;
 }
 
 body {
   font-family: var(--font-sans);
-  background: radial-gradient(ellipse 120% 80% at 50% -10%, #2d1647 0%, #170b26 52%, #0e0717 100%);
-  color: #fff7f2;
+  background: linear-gradient(180deg, #21171b 0%, #1c1317 48%, #150e12 100%);
+  color: #fff9f0;
   overflow-x: hidden;
   min-height: 100vh;
 }
 
-/* Soft filmic grain overlay for luxury tactile feel */
+/* Soft warm grain overlay for painterly fairytale finish */
 .grain-overlay {
   pointer-events: none;
-  background-image: radial-gradient(rgba(255, 247, 242, 0.04) 0.5px, transparent 0.5px);
+  background-image: radial-gradient(rgba(255, 236, 205, 0.045) 0.5px, transparent 0.5px);
   background-size: 4px 4px;
-  opacity: 0.45;
+  opacity: 0.42;
 }
 
-/* Glassmorphic card */
+/* Frosted warm woodland-champagne glass card */
 .glass-panel {
-  background: var(--surface-glass);
-  backdrop-filter: blur(20px) saturate(135%);
-  -webkit-backdrop-filter: blur(20px) saturate(135%);
+  background: linear-gradient(155deg, rgba(42, 29, 32, 0.64) 0%, rgba(25, 17, 20, 0.72) 100%);
+  backdrop-filter: blur(22px) saturate(135%);
+  -webkit-backdrop-filter: blur(22px) saturate(135%);
   border: 1px solid var(--border-rose);
   box-shadow: var(--shadow-glow);
 }
 
 .glass-panel-gold {
-  background: linear-gradient(155deg, rgba(48, 25, 68, 0.68) 0%, rgba(24, 12, 38, 0.78) 100%);
-  backdrop-filter: blur(22px) saturate(140%);
-  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  background: linear-gradient(155deg, rgba(50, 34, 34, 0.72) 0%, rgba(26, 18, 21, 0.82) 100%);
+  backdrop-filter: blur(24px) saturate(142%);
+  -webkit-backdrop-filter: blur(24px) saturate(142%);
   border: 1px solid var(--border-gold);
-  box-shadow: 0 24px 64px -18px rgba(8, 3, 18, 0.85), 0 0 48px -12px rgba(246, 208, 138, 0.18);
+  box-shadow: 0 26px 68px -18px rgba(10, 6, 8, 0.85), 0 0 50px -12px rgba(242, 190, 107, 0.24);
 }
 
-/* Rose-gold gradient text */
+/* Sunlit peach-champagne-lavender gradient text */
 .text-rose-gold {
-  background: linear-gradient(115deg, #fff5eb 0%, #f9cfe0 28%, #f6d08a 60%, #e4b9ff 100%);
+  background: linear-gradient(115deg, #fff9ee 0%, #ffe0a3 28%, #ffb9a8 62%, #d8c7f8 100%);
   background-size: 220% auto;
   -webkit-background-clip: text;
   background-clip: text;
@@ -79,7 +83,7 @@ body {
 }
 
 .text-champagne {
-  background: linear-gradient(120deg, #fff7e6 0%, #f6d08a 50%, #e5a95e 100%);
+  background: linear-gradient(120deg, #fff9ec 0%, #ffe0a3 48%, #e4aa57 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -94,13 +98,13 @@ body {
   }
 }
 
-/* Glowing button with sheen sweep */
+/* Glowing fairy-light button */
 .btn-glow {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(135deg, rgba(246, 166, 193, 0.24) 0%, rgba(196, 181, 253, 0.22) 50%, rgba(246, 208, 138, 0.24) 100%);
-  border: 1px solid rgba(246, 208, 138, 0.45);
-  box-shadow: 0 10px 30px -10px rgba(246, 166, 193, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  background: linear-gradient(135deg, rgba(242, 190, 107, 0.3) 0%, rgba(255, 185, 168, 0.26) 50%, rgba(204, 184, 242, 0.24) 100%);
+  border: 1px solid rgba(255, 224, 163, 0.58);
+  box-shadow: 0 12px 32px -10px rgba(242, 190, 107, 0.42), inset 0 1px 0 rgba(255, 250, 238, 0.35);
   transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
   cursor: pointer;
 }
@@ -109,7 +113,7 @@ body {
   content: "";
   position: absolute;
   inset: -40% -60%;
-  background: linear-gradient(110deg, transparent 35%, rgba(255, 247, 232, 0.32) 50%, transparent 65%);
+  background: linear-gradient(110deg, transparent 35%, rgba(255, 248, 228, 0.38) 50%, transparent 65%);
   transform: translateX(-60%);
   transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
   pointer-events: none;
@@ -117,8 +121,8 @@ body {
 
 .btn-glow:hover {
   transform: translateY(-2px);
-  border-color: rgba(246, 208, 138, 0.78);
-  box-shadow: 0 16px 38px -10px rgba(246, 166, 193, 0.52), 0 0 28px -4px rgba(246, 208, 138, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.38);
+  border-color: rgba(255, 236, 194, 0.88);
+  box-shadow: 0 16px 40px -10px rgba(242, 190, 107, 0.58), 0 0 30px -4px rgba(255, 185, 168, 0.38), inset 0 1px 0 rgba(255, 250, 240, 0.48);
 }
 
 .btn-glow:hover::after {
@@ -130,16 +134,16 @@ body {
 }
 
 .btn-subtle {
-  background: rgba(255, 247, 242, 0.05);
-  border: 1px solid rgba(249, 213, 227, 0.2);
-  backdrop-filter: blur(12px);
+  background: rgba(34, 23, 26, 0.48);
+  border: 1px solid rgba(255, 224, 188, 0.28);
+  backdrop-filter: blur(14px);
   transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
   cursor: pointer;
 }
 
 .btn-subtle:hover {
-  background: rgba(246, 166, 193, 0.14);
-  border-color: rgba(246, 208, 138, 0.45);
+  background: rgba(242, 190, 107, 0.16);
+  border-color: rgba(255, 224, 163, 0.56);
   transform: translateY(-1px);
 }
 
@@ -235,7 +239,7 @@ body {
 
 /* Accessibility focus rings */
 :focus-visible {
-  outline: 2px solid #f6d08a;
+  outline: 2px solid #ffe0a3;
   outline-offset: 3px;
   border-radius: 0.5rem;
 }

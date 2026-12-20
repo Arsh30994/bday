@@ -13,10 +13,12 @@ interface Petal {
   color: string;
 }
 
-interface Star {
+interface Firefly {
   x: number;
   y: number;
   radius: number;
+  driftX: number;
+  driftY: number;
   twinklePhase: number;
   twinkleSpeed: number;
   color: string;
@@ -43,8 +45,8 @@ export function AmbientCanvas() {
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    let width = (canvas.width = window.innerWidth);
-    let height = (canvas.height = window.innerHeight);
+    let width = window.innerWidth;
+    let height = window.innerHeight;
     let rafId = 0;
     let time = 0;
 
@@ -61,49 +63,54 @@ export function AmbientCanvas() {
     resize();
 
     const isMobile = width < 640;
-    const petalCount = reducedMotion ? 0 : isMobile ? 16 : 28;
-    const starCount = isMobile ? 38 : 72;
-    const heartCount = reducedMotion ? 0 : isMobile ? 6 : 10;
+    const petalCount = reducedMotion ? 0 : isMobile ? 16 : 30;
+    const fireflyCount = isMobile ? 32 : 58;
+    const heartCount = reducedMotion ? 0 : isMobile ? 6 : 9;
 
+    // Warm peach-rose, blush peony, lavender, and cream petals
     const petalColors = [
-      'rgba(246, 166, 193, 0.72)',
-      'rgba(249, 213, 227, 0.65)',
-      'rgba(229, 196, 255, 0.5)',
-      'rgba(255, 240, 232, 0.58)',
+      'rgba(255, 185, 168, 0.78)',
+      'rgba(255, 214, 207, 0.72)',
+      'rgba(204, 184, 242, 0.58)',
+      'rgba(244, 164, 186, 0.68)',
+      'rgba(255, 246, 232, 0.62)',
     ];
 
-    const starColors = ['#fff7e6', '#f6d08a', '#f9d5e3', '#c4b5fd'];
+    // Warm golden fairy-light fireflies
+    const fireflyColors = ['#ffe7b0', '#ffd07d', '#fff6dc', '#ffd1c2'];
 
     const petals: Petal[] = Array.from({ length: petalCount }, () => ({
       x: Math.random() * width,
       y: Math.random() * height,
-      size: 4 + Math.random() * 6,
-      speedY: 0.35 + Math.random() * 0.65,
+      size: 4 + Math.random() * 6.5,
+      speedY: 0.34 + Math.random() * 0.6,
       speedX: (Math.random() - 0.5) * 0.35,
       angle: Math.random() * Math.PI * 2,
       spin: (Math.random() - 0.5) * 0.018,
       swayPhase: Math.random() * Math.PI * 2,
-      alpha: 0.32 + Math.random() * 0.45,
+      alpha: 0.38 + Math.random() * 0.44,
       color: petalColors[Math.floor(Math.random() * petalColors.length)],
     }));
 
-    const stars: Star[] = Array.from({ length: starCount }, () => ({
+    const fireflies: Firefly[] = Array.from({ length: fireflyCount }, () => ({
       x: Math.random() * width,
       y: Math.random() * height,
-      radius: 0.7 + Math.random() * 1.45,
+      radius: 0.9 + Math.random() * 1.9,
+      driftX: (Math.random() - 0.5) * 0.25,
+      driftY: (Math.random() - 0.5) * 0.22,
       twinklePhase: Math.random() * Math.PI * 2,
-      twinkleSpeed: 0.015 + Math.random() * 0.03,
-      color: starColors[Math.floor(Math.random() * starColors.length)],
+      twinkleSpeed: 0.018 + Math.random() * 0.032,
+      color: fireflyColors[Math.floor(Math.random() * fireflyColors.length)],
     }));
 
     const hearts: FloatingHeart[] = Array.from({ length: heartCount }, () => ({
       x: Math.random() * width,
       y: Math.random() * height,
       size: 5 + Math.random() * 6,
-      speedY: 0.22 + Math.random() * 0.32,
+      speedY: 0.2 + Math.random() * 0.28,
       driftPhase: Math.random() * Math.PI * 2,
-      alpha: 0.12 + Math.random() * 0.18,
-      color: Math.random() > 0.5 ? '#f6a6c1' : '#c4b5fd',
+      alpha: 0.14 + Math.random() * 0.18,
+      color: Math.random() > 0.5 ? '#ffb9a8' : '#ccb8f2',
     }));
 
     const drawHeart = (x: number, y: number, size: number, color: string, alpha: number) => {
@@ -138,16 +145,24 @@ export function AmbientCanvas() {
       time += 1;
       ctx.clearRect(0, 0, width, height);
 
-      // Stars
-      for (const s of stars) {
-        const twinkle = reducedMotion ? 0.65 : 0.35 + 0.65 * Math.sin(time * s.twinkleSpeed + s.twinklePhase);
+      // Warm fairy-light fireflies
+      for (const f of fireflies) {
+        if (!reducedMotion) {
+          f.x += f.driftX + Math.sin(time * 0.01 + f.twinklePhase) * 0.14;
+          f.y += f.driftY;
+          if (f.x < -10) f.x = width + 10;
+          if (f.x > width + 10) f.x = -10;
+          if (f.y < -10) f.y = height + 10;
+          if (f.y > height + 10) f.y = -10;
+        }
+        const glow = reducedMotion ? 0.65 : 0.25 + 0.75 * (0.5 + 0.5 * Math.sin(time * f.twinkleSpeed + f.twinklePhase));
         ctx.save();
-        ctx.globalAlpha = Math.max(0.1, twinkle * 0.8);
-        ctx.fillStyle = s.color;
-        ctx.shadowColor = s.color;
-        ctx.shadowBlur = s.radius > 1.5 ? 6 : 0;
+        ctx.globalAlpha = Math.max(0.08, glow * 0.85);
+        ctx.fillStyle = f.color;
+        ctx.shadowColor = '#ffd07d';
+        ctx.shadowBlur = f.radius * 5;
         ctx.beginPath();
-        ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
+        ctx.arc(f.x, f.y, f.radius, 0, Math.PI * 2);
         ctx.fill();
         ctx.restore();
       }
@@ -155,8 +170,7 @@ export function AmbientCanvas() {
       // Floating translucent hearts
       for (const h of hearts) {
         h.y -= h.speedY;
-        const drift = Math.sin(time * 0.012 + h.driftPhase) * 0.32;
-        h.x += drift;
+        h.x += Math.sin(time * 0.012 + h.driftPhase) * 0.3;
         if (h.y < -20) {
           h.y = height + 20;
           h.x = Math.random() * width;
@@ -164,10 +178,10 @@ export function AmbientCanvas() {
         drawHeart(h.x, h.y, h.size, h.color, h.alpha);
       }
 
-      // Falling sakura/rose petals
+      // Falling peach-rose & lavender petals
       for (const p of petals) {
         p.y += p.speedY;
-        p.x += p.speedX + Math.sin(time * 0.016 + p.swayPhase) * 0.42;
+        p.x += p.speedX + Math.sin(time * 0.016 + p.swayPhase) * 0.44;
         p.angle += p.spin;
         if (p.y > height + 20) {
           p.y = -20;

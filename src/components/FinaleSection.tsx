@@ -23,7 +23,7 @@ export function FinaleSection({ onReplayCelebration, onReopenWelcome }: FinaleSe
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[420px] bg-[radial-gradient(ellipse_at_50%_100%,rgba(246,166,193,0.18)_0%,rgba(159,122,234,0.1)_45%,transparent_75%)]"
+        className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[420px] bg-[radial-gradient(ellipse_at_50%_100%,rgba(255,210,154,0.2)_0%,rgba(255,185,168,0.12)_45%,transparent_75%)]"
       />
 
       <motion.div
@@ -57,7 +57,7 @@ export function FinaleSection({ onReplayCelebration, onReopenWelcome }: FinaleSe
         </p>
 
         {/* Mini Music Box Visualizer Card */}
-        <div className="mx-auto mt-8 flex max-w-sm items-center justify-between gap-4 rounded-2xl border border-white/12 bg-[#140920]/60 px-5 py-3.5">
+        <div className="mx-auto mt-8 flex max-w-sm items-center justify-between gap-4 rounded-2xl border border-[#ffe0a3]/18 bg-[#22171a]/68 px-5 py-3.5">
           <div className="flex items-center gap-3 text-left">
             <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#f6a6c1]/18 text-[#f6d08a]">
               <Music2 className="h-4 w-4" />

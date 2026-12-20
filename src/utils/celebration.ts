@@ -1,6 +1,7 @@
 import confetti from 'canvas-confetti';
 
-const PALETTE = ['#f6a6c1', '#f9d5e3', '#c4b5fd', '#f6d08a', '#fff7f2', '#e8b86d'];
+// Warm enchanted garden confetti: peach-blush, honey-gold, lavender, rose, ivory
+const PALETTE = ['#ffb9a8', '#ffd6cf', '#ffe0a3', '#f2be6b', '#ccb8f2', '#fff9f0', '#f4a4ba'];
 
 function prefersReducedMotion() {
   return typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -46,7 +47,7 @@ export function burstSparklePop(x = 0.5, y = 0.5) {
     spread: 60,
     startVelocity: 24,
     origin: { x, y },
-    colors: ['#f6d08a', '#f9d5e3', '#fff7f2', '#c4b5fd'],
+    colors: ['#ffe0a3', '#ffd6cf', '#fff9f0', '#ccb8f2'],
     ticks: 130,
     scalar: 0.72,
     gravity: 0.65,

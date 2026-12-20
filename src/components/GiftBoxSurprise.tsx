@@ -43,7 +43,7 @@ export function GiftBoxSurprise({ onOpenGift }: GiftBoxSurpriseProps) {
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 left-1/2 -z-10 h-[560px] w-[560px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(196,181,253,0.14)_0%,rgba(246,208,138,0.06)_45%,transparent_72%)]"
+        className="pointer-events-none absolute top-1/2 left-1/2 -z-10 h-[560px] w-[560px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(255,214,158,0.16)_0%,rgba(204,184,242,0.08)_45%,transparent_72%)]"
       />
 
       <motion.div
@@ -136,7 +136,7 @@ export function GiftBoxSurprise({ onOpenGift }: GiftBoxSurpriseProps) {
             </AnimatePresence>
 
             {/* Box Base */}
-            <div className="relative h-[136px] w-full translate-y-[44px] overflow-hidden rounded-b-xl border border-[#e2d4ff]/30 bg-gradient-to-br from-[#9e77d8] via-[#6e46a6] to-[#3f2269] shadow-[0_24px_45px_-12px_rgba(0,0,0,0.8),inset_0_2px_10px_rgba(255,255,255,0.22)] sm:h-[148px]">
+            <div className="relative h-[136px] w-full translate-y-[44px] overflow-hidden rounded-b-xl border border-[#ffe0a3]/35 bg-gradient-to-br from-[#b496de] via-[#8462b0] to-[#4e356e] shadow-[0_24px_45px_-12px_rgba(0,0,0,0.78),inset_0_2px_10px_rgba(255,250,240,0.28)] sm:h-[148px]">
               {/* Vertical Champagne Satin Ribbon */}
               <div className="absolute inset-y-0 left-1/2 w-8 -translate-x-1/2 bg-gradient-to-r from-[#d49a47] via-[#ffe6b0] to-[#d49a47] shadow-[0_0_16px_rgba(246,208,138,0.35)]" />
               {/* Subtle highlight sheen */}
@@ -153,7 +153,7 @@ export function GiftBoxSurprise({ onOpenGift }: GiftBoxSurpriseProps) {
                   : { y: 0, x: 0, rotateZ: 0, opacity: 1, scale: 1 }
               }
               transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-              className="absolute top-[12px] left-[-10px] z-20 h-[44px] w-[220px] rounded-lg border border-[#f6d08a]/40 bg-gradient-to-br from-[#b490ea] via-[#7f54be] to-[#4b297c] shadow-[0_14px_28px_-8px_rgba(0,0,0,0.65),inset_0_2px_8px_rgba(255,255,255,0.3)] sm:w-[240px]"
+              className="absolute top-[12px] left-[-10px] z-20 h-[44px] w-[220px] rounded-lg border border-[#ffe0a3]/48 bg-gradient-to-br from-[#c6abf0] via-[#916cc2] to-[#5a3c80] shadow-[0_14px_28px_-8px_rgba(0,0,0,0.65),inset_0_2px_8px_rgba(255,250,240,0.34)] sm:w-[240px]"
             >
               {/* Lid Ribbon */}
               <div className="absolute inset-y-0 left-1/2 w-8 -translate-x-1/2 bg-gradient-to-r from-[#d49a47] via-[#ffe6b0] to-[#d49a47]" />

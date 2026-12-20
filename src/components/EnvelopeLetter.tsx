@@ -28,7 +28,7 @@ export function EnvelopeLetter() {
       {/* Subtle section aura */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 left-1/2 -z-10 h-[520px] w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(246,166,193,0.12)_0%,rgba(159,122,234,0.06)_45%,transparent_72%)]"
+        className="pointer-events-none absolute top-1/2 left-1/2 -z-10 h-[520px] w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(255,214,158,0.16)_0%,rgba(255,185,168,0.08)_45%,transparent_72%)]"
       />
 
       <motion.div
@@ -63,7 +63,7 @@ export function EnvelopeLetter() {
               exit={{ opacity: 0, scale: 0.94, y: -16 }}
               whileHover={{ y: -6, scale: 1.015 }}
               transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-              className="group relative aspect-[16/10] w-full max-w-[520px] cursor-pointer rounded-2xl border border-[#f6d08a]/30 bg-gradient-to-br from-[#321b4c] via-[#26133b] to-[#190c29] p-1 shadow-[0_28px_70px_-20px_rgba(0,0,0,0.85),0_0_40px_-14px_rgba(246,166,193,0.28)]"
+              className="group relative aspect-[16/10] w-full max-w-[520px] cursor-pointer rounded-2xl border border-[#ffe0a3]/38 bg-gradient-to-br from-[#473035] via-[#342226] to-[#23171a] p-1 shadow-[0_28px_70px_-20px_rgba(0,0,0,0.85),0_0_44px_-14px_rgba(242,190,107,0.3)]"
               aria-label="Break wax seal and open Jaspreet's birthday letter"
             >
               <div className="relative h-full w-full overflow-hidden rounded-[14px] border border-[#f9d5e3]/12">
@@ -76,20 +76,20 @@ export function EnvelopeLetter() {
                 >
                   <defs>
                     <linearGradient id="envFlap" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#462666" />
-                      <stop offset="100%" stopColor="#28143e" />
+                      <stop offset="0%" stopColor="#5e3e40" />
+                      <stop offset="100%" stopColor="#352225" />
                     </linearGradient>
                     <linearGradient id="envGoldLine" x1="0" y1="0" x2="1" y2="0">
-                      <stop offset="0%" stopColor="#f6d08a" stopOpacity="0.1" />
-                      <stop offset="50%" stopColor="#f6d08a" stopOpacity="0.65" />
-                      <stop offset="100%" stopColor="#f6d08a" stopOpacity="0.1" />
+                      <stop offset="0%" stopColor="#ffe0a3" stopOpacity="0.14" />
+                      <stop offset="50%" stopColor="#ffe0a3" stopOpacity="0.72" />
+                      <stop offset="100%" stopColor="#ffe0a3" stopOpacity="0.14" />
                     </linearGradient>
                   </defs>
                   {/* Side folds */}
-                  <polygon points="0,0 260,175 0,325" fill="#231237" fillOpacity="0.7" />
-                  <polygon points="520,0 260,175 520,325" fill="#1e0f2f" fillOpacity="0.75" />
+                  <polygon points="0,0 260,175 0,325" fill="#2f1f22" fillOpacity="0.78" />
+                  <polygon points="520,0 260,175 520,325" fill="#291b1e" fillOpacity="0.82" />
                   {/* Bottom fold */}
-                  <polygon points="0,325 260,152 520,325" fill="#2a1641" />
+                  <polygon points="0,325 260,152 520,325" fill="#3a2628" />
                   <line x1="0" y1="325" x2="260" y2="152" stroke="url(#envGoldLine)" strokeWidth="1" />
                   <line x1="520" y1="325" x2="260" y2="152" stroke="url(#envGoldLine)" strokeWidth="1" />
                   {/* Top flap */}

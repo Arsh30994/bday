@@ -16,20 +16,20 @@ export function WaxSeal({ size = 84, className = '' }: WaxSealProps) {
     >
       <defs>
         <radialGradient id="waxBody" cx="35%" cy="28%" r="72%">
-          <stop offset="0%" stopColor="#f3a6c2" />
-          <stop offset="32%" stopColor="#b94879" />
-          <stop offset="72%" stopColor="#6f2249" />
-          <stop offset="100%" stopColor="#3e112b" />
+          <stop offset="0%" stopColor="#ffd1c4" />
+          <stop offset="32%" stopColor="#cf707a" />
+          <stop offset="72%" stopColor="#7f3246" />
+          <stop offset="100%" stopColor="#461826" />
         </radialGradient>
         <radialGradient id="waxInner" cx="40%" cy="32%" r="65%">
-          <stop offset="0%" stopColor="#d96c9a" />
-          <stop offset="65%" stopColor="#7a244f" />
-          <stop offset="100%" stopColor="#46132f" />
+          <stop offset="0%" stopColor="#e58d8c" />
+          <stop offset="65%" stopColor="#8c3648" />
+          <stop offset="100%" stopColor="#4e1b29" />
         </radialGradient>
         <linearGradient id="goldRim" x1="18" y1="12" x2="104" y2="108" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#fff3cf" />
-          <stop offset="45%" stopColor="#f6d08a" />
-          <stop offset="100%" stopColor="#b77b34" />
+          <stop offset="0%" stopColor="#fff7e2" />
+          <stop offset="45%" stopColor="#ffe0a3" />
+          <stop offset="100%" stopColor="#c48636" />
         </linearGradient>
       </defs>
 

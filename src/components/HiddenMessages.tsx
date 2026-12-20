@@ -100,7 +100,7 @@ export function HiddenMessages() {
       </motion.div>
 
       {/* Interactive Constellation Map */}
-      <div className="glass-panel relative h-[360px] w-full max-w-4xl overflow-hidden rounded-[2rem] bg-[radial-gradient(ellipse_at_50%_40%,rgba(68,33,108,0.45)_0%,rgba(16,8,28,0.88)_100%)] sm:h-[420px]">
+      <div className="glass-panel relative h-[360px] w-full max-w-4xl overflow-hidden rounded-[2rem] bg-[radial-gradient(ellipse_at_50%_40%,rgba(86,58,54,0.44)_0%,rgba(24,16,19,0.84)_100%)] sm:h-[420px]">
         {/* Connected constellation lines */}
         <svg
           viewBox="0 0 100 100"
@@ -168,7 +168,7 @@ export function HiddenMessages() {
                     ? 'border-[#fff3cf] bg-[#f6d08a]/35 text-[#fff7e6] shadow-[0_0_24px_rgba(246,208,138,0.8)]'
                     : isFound
                       ? 'border-[#f6d08a]/65 bg-[#f6d08a]/20 text-[#f6d08a] shadow-[0_0_18px_rgba(246,208,138,0.42)]'
-                      : 'border-[#f9d5e3]/45 bg-[#2a1641]/75 text-[#f9d5e3] shadow-[0_0_16px_rgba(246,166,193,0.38)] hover:border-[#f6d08a]'
+                      : 'border-[#ffd6cf]/50 bg-[#3a2626]/78 text-[#ffd6cf] shadow-[0_0_16px_rgba(255,185,168,0.4)] hover:border-[#ffe0a3]'
                 }`}
               >
                 {wish.icon === 'star' ? (

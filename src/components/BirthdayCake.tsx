@@ -69,7 +69,7 @@ export function BirthdayCake({ onAllBlown }: BirthdayCakeProps) {
         className="pointer-events-none absolute top-1/2 left-1/2 -z-10 h-[560px] w-[560px] -translate-x-1/2 -translate-y-1/2 rounded-full transition-opacity duration-700"
         style={{
           background:
-            'radial-gradient(circle, rgba(246,208,138,0.22) 0%, rgba(246,166,193,0.12) 42%, transparent 72%)',
+            'radial-gradient(circle, rgba(255,214,148,0.26) 0%, rgba(255,185,168,0.14) 42%, transparent 72%)',
           opacity: litCount > 0 ? 0.35 + (litCount / CANDLE_COUNT) * 0.65 : 0.2,
         }}
       />
@@ -165,7 +165,7 @@ export function BirthdayCake({ onAllBlown }: BirthdayCakeProps) {
           </div>
 
           {/* Bottom Tier */}
-          <div className="relative h-24 w-[280px] rounded-t-xl rounded-b-lg border border-[#e5d4ff]/25 bg-gradient-to-b from-[#cbb4f6] via-[#8b5ec4] to-[#563087] shadow-[inset_0_4px_12px_rgba(255,255,255,0.28),0_18px_36px_rgba(0,0,0,0.45)] sm:w-[310px]">
+          <div className="relative h-24 w-[280px] rounded-t-xl rounded-b-lg border border-[#ffe0a3]/28 bg-gradient-to-b from-[#d2bff2] via-[#9e7dc9] to-[#684c8f] shadow-[inset_0_4px_12px_rgba(255,250,240,0.32),0_18px_36px_rgba(0,0,0,0.45)] sm:w-[310px]">
             <div className="absolute inset-x-0 top-0 h-4 bg-gradient-to-r from-[#f9d5e3] via-[#fff5ec] to-[#f9d5e3] opacity-90" />
             <p className="absolute inset-x-0 top-1/2 -translate-y-1/2 text-center font-script text-3xl text-[#fff7e6] drop-shadow-[0_2px_8px_rgba(0,0,0,0.35)]">
               Jaspreet

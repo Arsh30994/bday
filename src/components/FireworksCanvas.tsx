@@ -16,7 +16,7 @@ interface FireworksCanvasProps {
   triggerKey: number;
 }
 
-const COLORS = ['#f6a6c1', '#f9d5e3', '#c4b5fd', '#f6d08a', '#fff7e6', '#e0aaff'];
+const COLORS = ['#ffb9a8', '#ffd6cf', '#ccb8f2', '#ffe0a3', '#fff9f0', '#f2be6b', '#f4a4ba'];
 
 export function FireworksCanvas({ triggerKey }: FireworksCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
